@@ -676,3 +676,23 @@ body { display: flow-root; min-height: 100vh; color: var(--ink); }
   .workspace-connection, .geo-score-widget { display: none; }
   .workbench-frame { width: 100%; margin: 0; border: 0; }
 }
+
+/* Four entry points into the guides behind the current cycle. */
+.framework-links {
+  list-style: none; padding: 0; margin: 0 0 22px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+.framework-links a {
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  height: 100%; min-height: 60px; padding: 10px 12px; color: var(--accent);
+}
+.framework-links strong { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.framework-links span { color: var(--muted); font-size: 13px; }
+.framework-links a:hover { background: var(--tint); }
+.framework-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (max-width: 780px) {
+  .framework-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .framework-links li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .framework-links a { padding: 8px 6px; }
+}
