@@ -361,6 +361,9 @@ class WorkflowTests(unittest.TestCase):
         skill = self.root / 'skills/am-seo-geo-loop/SKILL.md'
         skill.parent.mkdir(parents=True)
         skill.write_text('FROZEN_METHOD_ONE')
+        guide = self.root / 'outputs/seo-geo-framework/02-checklist.md'
+        guide.parent.mkdir(parents=True)
+        guide.write_text('S04 ORIGINAL_CHECK')
         self.write_json('outputs/runtime/console/question-lab/runs/R-fixture/run.json', {
             'id':'R-fixture', 'panel_id':'P-test', 'status':'completed', 'finished_at':'2026-11-20',
             'protocol':{'mode':'api-no-search'}, 'observations':[
@@ -371,13 +374,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(cycle['console_evidence']['api_observation']['miss_ids'], ['Q01'])
         self.assertIn('429', self.runner.calls[0]['prompt'])
         self.assertNotIn('NOT_FOR_PLANNER', self.runner.calls[0]['prompt'])
+        self.assertIn('S04 ORIGINAL_CHECK', self.runner.calls[0]['prompt'])
+        self.assertNotIn('content', cycle['planning_guides']['seo-geo-checks'])
         skill.write_text('NEW_METHOD_TWO')
+        guide.write_text('S04 REVISED_CHECK')
         self.action('execute', cycle)
         self.assertIn('FROZEN_METHOD_ONE', self.runner.calls[-1]['prompt'])
         self.assertNotIn('NEW_METHOD_TWO', self.runner.calls[-1]['prompt'])
+        self.assertIn('S04 ORIGINAL_CHECK', self.runner.calls[-1]['prompt'])
+        self.assertNotIn('S04 REVISED_CHECK', self.runner.calls[-1]['prompt'])
         self.engine.start('next-cycle', cycle_id=cycle['id'])
         self.wait_idle()
         self.assertIn('NEW_METHOD_TWO', self.runner.calls[-1]['prompt'])
+        self.assertIn('S04 REVISED_CHECK', self.runner.calls[-1]['prompt'])
 
     def test_second_action_is_rejected_while_a_run_is_active(self):
         self.runner.entered, self.runner.release = threading.Event(), threading.Event()

@@ -35,11 +35,22 @@ ACTIONS = {"analyze", "execute", "verify", "evaluate", "improve", "run-cycle", "
 MODEL_ACTIONS = {"analyze", "execute", "verify", "evaluate", "improve", "run-cycle", "next-cycle"}
 ACTIVE = {"queued", "analyzing", "executing", "evaluating", "improving"}
 METRIC_VERSION = "amseo-panel-v1"
+PLANNING_GUIDES = {
+    "seo-geo-method": ("通用 SEO/GEO 方法论", "outputs/seo-geo-framework/01-method.md"),
+    "seo-geo-checks": ("通用 SEO/GEO 检查清单", "outputs/seo-geo-framework/02-checklist.md"),
+    "am-brand-context": ("Angry Miao 品牌上下文", "outputs/seo-geo-framework/03-brand-context.md"),
+    "am-checks": ("Angry Miao 专项检查清单", "outputs/seo-geo-framework/04-am-checks.md"),
+}
 HOST_LOCAL_CAPABILITIES = {"local_artifact_write_access", "local_file_editing", "local_draft_write", "local_artifact_storage"}
 
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def freeze_document(root, relative):
+    content = (root / relative).read_bytes()
+    return {"path": relative, "sha256": hashlib.sha256(content).hexdigest(), "content": content.decode("utf-8")}
 
 
 def load(path: Path, default=None):
@@ -265,6 +276,8 @@ class WorkflowEngine:
             data["brand_context_current"] = {key: value for key, value in current.items() if key != "context"}
             for cycle in data["cycles"]:
                 cycle["brand_context_status"], cycle["brand_context"] = context_status(cycle, current)
+                for guide in cycle.get("planning_guides", {}).values():
+                    guide.pop("content", None)
                 for task in cycle.get("tasks", []):
                     for artifact in task.get("deliverables", []):
                         artifact.pop("content", None)
@@ -316,13 +329,13 @@ class WorkflowEngine:
             raise ValueError("品牌资料完整性检查失败：" + "; ".join(brand_context["integrity"]["errors"]))
         cycle = {"project_snapshot": load(self.root / "config/project.json", {}), "brand_context_snapshot": brand_context, "id": identifier, "number": number, "previous_cycle_id": previous["id"] if previous else None, "goal": goal, "market": market, "channels": channels, "strategy_version": self.data["strategy"]["version"], "strategy_snapshot": deepcopy(self.data["strategy"]), "status": "queued", "phase": "queued", "created_at": now(), "updated_at": now(), "summary": "", "findings": [], "tasks": [], "metrics": None, "events": [], "error": None}
         # Keep the method that governed this cycle alongside its strategy snapshot.
-        skill_path = self.root / "skills/am-seo-geo-loop/SKILL.md"
-        if skill_path.is_file():
-            source = skill_path.read_bytes()
-            cycle["method_skill"] = {
-                "path": str(skill_path.relative_to(self.root)), "sha256": hashlib.sha256(source).hexdigest(),
-                "content": source.decode("utf-8"),
-            }
+        skill_path = "skills/am-seo-geo-loop/SKILL.md"
+        if (self.root / skill_path).is_file():
+            cycle["method_skill"] = freeze_document(self.root, skill_path)
+        cycle["planning_guides"] = {
+            key: freeze_document(self.root, path)
+            for key, (_, path) in PLANNING_GUIDES.items() if (self.root / path).is_file()
+        }
         cycle["console_evidence"] = console_evidence(self.root)
         self.data["cycles"].append(cycle)
         return cycle
@@ -583,6 +596,8 @@ Project input JSON:\n{json.dumps(data, ensure_ascii=False)}
 
     def _call(self, cycle, phase, schema, data, search=True):
         output_dir = self.directory / cycle["id"] / f"{phase}-{uuid.uuid4().hex[:8]}"
+        if cycle.get("planning_guides"):
+            data = {**data, "planning_guides": cycle["planning_guides"]}
         prompt = self._prompt(phase, data)
         skill = cycle.get("method_skill")
         if skill:

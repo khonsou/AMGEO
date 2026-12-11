@@ -15,6 +15,22 @@ from am_seo.server import make_server
 
 
 class ConsoleServerTests(unittest.TestCase):
+    def test_method_pages_open_from_home_without_javascript(self):
+        from am_seo.framework_pages import GUIDE_FILES
+        _, homepage, _ = self.call('GET', '/')
+        for filename, path in GUIDE_FILES.items():
+            doc = self.root / path
+            doc.parent.mkdir(parents=True, exist_ok=True)
+            doc.write_text((ROOT / path).read_text(encoding='utf-8'), encoding='utf-8')
+            self.assertIn(f'href="framework/{filename}"', homepage)
+            status, article, headers = self.call('GET', '/framework/' + filename)
+            self.assertEqual(status, 200)
+            self.assertIn('text/html', headers['Content-Type'])
+            self.assertIn('<h1>', article)
+            self.assertIn('aria-current="page"', article)
+        self.assertEqual(self.call('GET', '/framework/framework.css')[0], 200)
+        self.assertEqual(self.call('GET', '/framework/README.md')[0], 404)
+
     def test_todo_checkbox_and_verification_are_distinct_http_fields(self):
         self.write_json('config/geo-playbook.json', json.loads((ROOT / 'config/geo-playbook.json').read_text()))
         self.call('POST', '/api/geo', {'action': 'generate', 'question_ids': ['find-mouse-zh']})

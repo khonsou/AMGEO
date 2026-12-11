@@ -7,10 +7,15 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from am_seo.framework_pages import GUIDE_FILES, render_guide
+
+
 ASSETS = {
     "index.html": "pages/index.html",
     "pages.css": "pages/pages.css",
@@ -122,6 +127,16 @@ def build(root, destination):
         stage.mkdir()
         for name, path in ASSETS.items():
             shutil.copyfile(root / path, stage / name)
+        guides = stage / "framework"
+        guides.mkdir()
+        shutil.copyfile(root / "src/am_seo/web/framework.css", guides / "framework.css")
+        tracked = set(subprocess.check_output(
+            ["git", "ls-tree", "-rz", "--name-only", revision], cwd=root
+        ).decode("utf-8").split("\0"))
+        for filename, path in GUIDE_FILES.items():
+            markdown = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=root).decode("utf-8")
+            page = render_guide(filename, markdown, revision=revision, tracked_paths=tracked)
+            (guides / filename).write_text(page, encoding="utf-8")
         (stage / "snapshot.json").write_text(
             json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",

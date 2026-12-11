@@ -12,6 +12,17 @@
 
 **当前入口是分组 Todo + 问题测试 Skill。** 评分以浮窗显示；AI 流量来源设置合并到 Todo。品牌资料、连接和历史证据放在「设置」。
 
+## 从通用方法到品牌检查项
+
+| 要解决的问题 | 打开哪份资料 |
+| --- | --- |
+| 一轮优化怎样立项、验收、复测和更新策略？ | [通用 SEO/GEO 方法论](outputs/seo-geo-framework/01-method.md) |
+| 换一个品牌也要查什么，凭什么判通过？ | [通用检查清单](outputs/seo-geo-framework/02-checklist.md) |
+| 怒喵这次服务谁，哪些型号、市场和事实适用？ | [Angry Miao 品牌上下文](outputs/seo-geo-framework/03-brand-context.md) |
+| 现在具体查哪个页面、问题或渠道，结果记在哪里？ | [Angry Miao 专项检查清单](outputs/seo-geo-framework/04-am-checks.md) |
+
+公开工作台首页提供[四层方法论的在线阅读入口](https://khonsou.github.io/AMGEO/)。执行时先打开第四份，按其中的任务编号进入「优化 Todo」或轮次任务。每项标有通用检查和品牌依据，例如 S04 × B04 要求把 .97 产品页可见参数、Product 数据与同型号来源逐字段核对。本机工作台的[设置 → 资料库](http://127.0.0.1:8787/#artifacts)可查看四份资料。新一轮分析保存当次使用的资料版本。
+
 ## 快速使用
 
 打开 [工作台](http://127.0.0.1:8787/#todo) 后：

@@ -16,7 +16,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .measurement import measure
-from .workflow import WorkflowEngine
+from .framework_pages import GUIDE_FILES, render_guide
+from .workflow import PLANNING_GUIDES, WorkflowEngine
 from .geo_workspace import GeoWorkspace
 from .question_lab import QuestionLab
 
@@ -24,6 +25,7 @@ MAX_BODY = 32 * 1024
 MARKETS = {"both", "zh-CN", "en-US"}
 CHANNELS = {"search", "ai", "reviews", "community", "catalog", "owned"}
 WEB_ASSETS = {
+    "/framework/framework.css": ("framework.css", "text/css; charset=utf-8"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -31,6 +33,7 @@ WEB_ASSETS = {
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
 }
 ARTIFACTS = {
+    **{key: (title, "markdown", path) for key, (title, path) in PLANNING_GUIDES.items()},
     "loop-skill": ("SEO/GEO 优化循环与五道 Gate", "markdown", "skills/am-seo-geo-loop/SKILL.md"),
     "strategy": ("SEO / GEO 品牌策略", "markdown", "outputs/angrymiao-seo-geo-strategy.md"),
     "agent-plan": ("Agent 执行计划", "markdown", "outputs/agent-nextsteps.md"),
@@ -184,6 +187,19 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             self._json(200, {"status": "ok", "project": "AM SEO"})
         elif path == "/api/state":
             self._json(200, self.server.state())
+        elif path.removeprefix("/framework/") in GUIDE_FILES and path.startswith("/framework/"):
+            filename = path[len("/framework/"):]
+            try:
+                source = (self.server.root / GUIDE_FILES[filename]).read_text(encoding="utf-8")
+                listing = subprocess.run(["git", "ls-tree", "-rz", "--name-only", "HEAD"],
+                                         cwd=self.server.root, capture_output=True, check=False)
+                tracked = set(listing.stdout.decode("utf-8").split("\0"))
+                body = render_guide(filename, source, tracked_paths=tracked).encode("utf-8")
+            except (OSError, ValueError):
+                self._error(404, "方法资料暂不可用。")
+                return
+            self._headers(200, "text/html; charset=utf-8", len(body))
+            self.wfile.write(body)
         elif path == "/api/geo/download":
             stream = io.BytesIO()
             try:

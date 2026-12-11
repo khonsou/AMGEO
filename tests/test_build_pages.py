@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.build_pages import ASSETS, build, public_snapshot
+from am_seo.framework_pages import GUIDE_FILES
 
 
 class PagesBuildTests(unittest.TestCase):
@@ -40,6 +41,11 @@ class PagesBuildTests(unittest.TestCase):
             for name, path in ASSETS.items():
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_text(name)
+            css = root / "src/am_seo/web/framework.css"
+            css.write_text("/* reader */")
+            for path in GUIDE_FILES.values():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text("# Public guide\n\nFrozen guide body.")
 
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             subprocess.run(["git", "add", "config", "outputs"], cwd=root, check=True)
@@ -47,11 +53,19 @@ class PagesBuildTests(unittest.TestCase):
                             "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
                             "commit", "-qm", "Fixture"], cwd=root, check=True)
             state_path.write_text("local edits must never enter a release")
+            for path in GUIDE_FILES.values():
+                (root / path).write_text(marker)
             (root / "pages/local-backup.txt").write_text(marker)
             destination = Path(folder) / "site"
             destination.mkdir()
             build(root, destination)
-            self.assertEqual({p.name for p in destination.iterdir()}, set(ASSETS) | {".nojekyll", "snapshot.json"})
+            self.assertEqual({p.name for p in destination.iterdir()}, set(ASSETS) | {"framework", ".nojekyll", "snapshot.json"})
+            guides = destination / "framework"
+            self.assertEqual({p.name for p in guides.iterdir()}, set(GUIDE_FILES) | {"framework.css"})
+            for filename in GUIDE_FILES:
+                article = (guides / filename).read_text()
+                self.assertIn("Frozen guide body.", article)
+                self.assertNotIn(marker, article)
             public = (destination / "snapshot.json").read_text()
             self.assertNotIn(marker, public)
             data = json.loads(public)
