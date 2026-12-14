@@ -3,14 +3,31 @@
 <title>通用 SEO/GEO 方法论 · Angry Miao GEO 方法论</title><link rel="stylesheet" href="framework.css"></head>
 <body><a class="skip" href="#article">跳到正文</a><div class="frame">
 <header><a href="../#todo">← 返回 AM SEO / GEO 工作台</a></header>
-<main id="article" tabindex="-1"><h1>01 · 可复用的 SEO/GEO 方法论</h1>
-<p>让有相关需求的人能找到产品、核实信息并作出选择。SEO 观察自然搜索如何呈现信息，GEO 观察真实 AI 回答如何提及、引用或推荐产品。两者都可以从官网、商品与支持渠道、独立评测及社区讨论中发现问题。</p>
-<p><strong>每轮选一个可验证的改变。</strong> 先写下目标人群在特定市场要解决的问题、当前观察、准备改哪里、预期哪个指标变化，以及怎样判断应当回退。品牌资料用于选择对象、理解受众和核查内容；独立回答测试只向模型提供冻结的用户问题。</p>
-<h2>五道 Gate</h2>
-<table><thead><tr><th scope="col">Gate</th><th scope="col">放行条件</th><th scope="col">留下的证据</th></tr></thead><tbody><tr><th scope="row">1 · 立项</th><td data-label="放行条件">观测可定位到来源、时间、市场、产品版本和渠道。选购、替代、操作、事实四类问题按意图去重。任务有明确动作、验收条件和依赖。</td><td data-label="留下的证据">原始观测、问题 ID、目标 URL 或渠道、任务及基线协议。生成的问题标为需求假设。</td></tr><tr><th scope="row">2 · 产物验收</th><td data-label="放行条件">独立复核者逐条验收产物。可对外使用的事实均有匹配来源，冲突字段已隔离。内容能帮助用户完成其任务。</td><td data-label="留下的证据">草稿或补丁、版本、逐项验收结果和退回原因。复核可由另一 Agent 执行。</td></tr><tr><th scope="row">3 · 发布</th><td data-label="放行条件">需要上线的任务已核实对象、授权、现行版本和回滚办法，发布后已回读真实目标。诊断任务按立项时声明的范围验收。</td><td data-label="留下的证据">目标 URL 或对象 ID、发布版本及时间、线上回读与回滚记录。</td></tr><tr><th scope="row">4 · 效果复测</th><td data-label="放行条件">基线在改动前冻结。目标已公开并可检索时，按原题组、语言、平台、模式、模型、设置和分母复测。协议改变时另建基线。</td><td data-label="留下的证据">改前与改后原始观测、有效样本与错误数、对照问题，以及平台更新或同期活动等影响。</td></tr><tr><th scope="row">5 · 策略采纳</th><td data-label="放行条件">用证据决定保留、调整或回退。流程问题有可复核案例，效果判断有可比复测；证据不足的判断作为下轮假设。</td><td data-label="留下的证据">轮次、规则版本、证据链接、适用范围、决策、下一轮预测与复验条件。</td></tr></tbody></table>
-<h2>怎样构成闭环</h2>
-<p><strong>执行闭环</strong>把观测转为任务，执行并独立验收，再让验收结果改变下一轮的任务或规则。勾选表示已执行，验收记录说明具体通过了什么。缺少依赖时记录恢复条件，继续其他可运行的检查。</p>
-<p><strong>效果闭环</strong>从冻结基线开始，串起发布回读、可比复测、策略决策和下一轮验证。搜索表现、AI 回答和访问归因各自保留原始口径。一次差值可记录为观察结果，因果结论另需相应证据。</p>
-<p><strong>自迭代</strong>从一次可追溯的失败、成功或无变化中提出规则修订。用旧案例回放，再让下一轮按新规则执行。记录旧版、新版、触发案例与复验结果，必要时回退。新实验沿用原分母并完整保留未命中、错误及待测项。</p>
-<p>执行入口见<a href="02-checklist.html">通用检查清单</a>。既有实现与测量规则见<a href="https://github.com/khonsou/AMGEO/blob/312e9b9077ec47fd638bd6b286a0995536d94a45/skills/am-seo-geo-loop/SKILL.md">闭环 Skill</a>、<a href="https://github.com/khonsou/AMGEO/blob/312e9b9077ec47fd638bd6b286a0995536d94a45/skills/geo-question-eval/SKILL.md">问题评测 Skill</a>和<a href="https://github.com/khonsou/AMGEO/blob/312e9b9077ec47fd638bd6b286a0995536d94a45/docs/measurement.md">测量规范</a>。</p></main>
+<main id="article" tabindex="-1"><h1>做完一次 SEO / GEO 优化，怎么知道有没有用？</h1>
+<p>买家问「有哪些可换电池的电竞鼠标值得比较？」把这句话分别交给搜索引擎和 AI，就能看出两种工作的区别。</p>
+<ul><li><strong>做 SEO（搜索引擎优化）</strong>，看买家能搜到哪些页面、目标页面排在哪里。能取得搜索报表时，再看有多少人看到并点击了它。</li><li><strong>做 GEO（生成式引擎优化）</strong>，看 AI 主动提到哪些产品、推荐理由是否符合需求、事实是否说对、答案引用了谁。把这几件事分开记。</li></ul>
+<p><strong>从原问题出发，保存原结果，改一处，再用原问题复测。</strong> 如果答案里的产品信息写错了，就先查那句话的来源。来源可能是商品页，也可能是说明书、评测或社区讨论。</p>
+<h2>怎样做完一轮？</h2>
+<p>表里每行都是一道检查关，项目里叫 Gate。最后一列写明需要拿出什么证据，才能进入下一步。</p>
+<table><thead><tr><th scope="col">步骤</th><th scope="col">现在做什么</th><th scope="col">做到哪一步才算完成</th></tr></thead><tbody><tr><th scope="row">1 · 立项</th><td data-label="现在做什么">选一个市场、一个用户问题和一处要改的内容。改前先测一次，保存原始结果，作为比较起点。</td><td data-label="做到哪一步才算完成">写下原问题、平台、日期、准备改什么、预期哪个指标会变、什么情况下撤回。自己拟的问题标为假设，用户原话附出处。</td></tr><tr><th scope="row">2 · 独立验收</th><td data-label="现在做什么">做出修改，请另一位同事或 Agent 对照原问题和来源逐项核实。</td><td data-label="做到哪一步才算完成">复核者能指出哪句话回答了问题，依据对应哪个型号、版本和市场。证据有冲突的字段单独退回。</td></tr><tr><th scope="row">3 · 发布</th><td data-label="现在做什么">核对发布权限，保存旧版本和恢复办法。发布后，从买家访问的地址重新打开页面。</td><td data-label="做到哪一步才算完成">记录网址、时间和读到的新版内容。只有本地草稿时，按实际进度记“待验收”或“已验收，待发布”。</td></tr><tr><th scope="row">4 · 复测</th><td data-label="现在做什么">等新版可被检索，再按改前的设置逐题测试。保留搜索结果顺序、AI 回答原文和答案里的引用链接。</td><td data-label="做到哪一步才算完成">改前和改后能按题目一一配对，完成、出错和未测各有多少题也能核对。</td></tr><tr><th scope="row">5 · 决策</th><td data-label="现在做什么">根据证据选择保留、调整或回退。记录没有变化和变差的情况。</td><td data-label="做到哪一步才算完成">写明决定、理由和下轮要验证的问题。缺证据时，说明补齐什么才能再判断。</td></tr></tbody></table>
+<h2>同一场测试里，为什么既有 0/2 又有 2/2？</h2>
+<p>2026-11-04，项目用 DeepSeek 的程序接口（API）做过一次未联网测试。以下是当时的中文结果。<a href="https://github.com/khonsou/AMGEO/blob/44d56b8de59835c62f3b4b7c5b9767f1395a2e18/outputs/geo-workspace/todo-delivery-verification.json">查看该次测试记录</a></p>
+<table><thead><tr><th scope="col">买家怎么问</th><th scope="col">回答提到品牌或产品</th><th scope="col">这组题能回答什么</th></tr></thead><tbody><tr><th scope="row">问题里没点名品牌</th><td data-label="回答提到品牌或产品">0/2</td><td data-label="这组题能回答什么">不提醒 AI 时，它有没有主动想到这个品牌？</td></tr><tr><th scope="row">问题里已经点名品牌</th><td data-label="回答提到品牌或产品">2/2</td><td data-label="这组题能回答什么">给出名字后，AI 有没有提到它？说得对不对，还要核对原文。</td></tr></tbody></table>
+<p><strong>两次命中都来自已经点名品牌的问题。</strong> 把两组合成 2/4，读者就看不到这个区别。每组只有两题，结论只适用于这次测试。它们也没有改前、改后的时间顺序。</p>
+<p>下一步，取出两道没命中的原题，各看一次完整回答。先判断产品是否适合用户，再查回答漏掉了哪条有依据的信息。若产品确实适合，却缺少可核实的说明，就把这条缺口写成任务。若产品不适合，记录原因，保留这道题。</p>
+<h2>改前和改后，能比较吗？</h2>
+<p><strong>先核对测试条件，再看分数。</strong> 验证网页改动对 AI 回答的影响时，先抄下两次的原题、语言、市场、平台、模型、使用入口、联网设置和计分规则。只记录材料里明确写出的差异。分数高低不属于测试条件。</p>
+<p><strong>条件全相同，两次都联网 → 可以比较数值。</strong> 按原题逐一配对，分别报告两次的命中数、完成数和错误数。即使改后分数更高，也只能写“观察到上升，原因待验”。</p>
+<p><strong>有条件改变或无法核实时</strong>，用下表决定下一步。每个变化都要写出“原来是什么，后来是什么”。</p>
+<table><thead><tr><th scope="col">改前和改后有什么不同？</th><th scope="col">报告结论</th><th scope="col">下一步怎么测？</th></tr></thead><tbody><tr><th scope="row">换了语言或市场，例如英文换成中文</th><td data-label="报告结论">不可比</td><td data-label="下一步怎么测？">中英文分开。选同一市场，用同一语言的原题重测。</td></tr><tr><th scope="row">换了题目，或从没点名品牌改成点名品牌</th><td data-label="报告结论">不可比</td><td data-label="下一步怎么测？">测主动提及时，两次都问同一批没点名品牌的问题。</td></tr><tr><th scope="row">平台、模型、使用入口（聊天界面或 API）、联网设置或计分规则有变化</th><td data-label="报告结论">不可比</td><td data-label="下一步怎么测？">固定同一平台、模型和入口，两次都联网检索，用同一规则计分。</td></tr><tr><th scope="row">两次都未联网，或缺少确认测试条件的记录</th><td data-label="报告结论">效果待验</td><td data-label="下一步怎么测？">未联网的回答无法反映刚发布的网页。补齐记录，再用联网检索测试。</td></tr></tbody></table>
+<p><strong>如果缺少改前的联网记录</strong>，保留现有结果，今天用联网检索测一次。把它作为下一次改动的起点。事后补测无法还原改动前的结果。</p>
+<p>同一道题重复问多次，可以观察回答是否稳定。报告时分开写“有多少道不同的问题”和“每道问了几次”。同一问题的多次回答只能代表该题在这些测试中的表现。</p>
+<p><strong>为什么还要看对照？</strong> 改动前，留一组相似问题，对应的内容保持原样，两组一起复测。如果两组都更常被推荐，平台更新也可能解释变化。即使只有改过的主题上升，还应检查两组原先的趋势和同期促销等变化。证据只够描述差异时，写“观察到变化，原因待验”。</p>
+<h2>一条检查记录应该长什么样？</h2>
+<p><strong>S04 · AM Infinity Mouse .97 有线重量一致性</strong>。2026-10-29 保存的英文商城页，宣传段写 37g，规格段写 39g。两处数据一致性<strong>未通过</strong>，正确重量<strong>待核实</strong>。保留两段原文，在取得相同型号和称量条件的证据前，暂时省略有线重量。换电机制另有来源，可以继续写。<a href="https://github.com/khonsou/AMGEO/blob/44d56b8de59835c62f3b4b7c5b9767f1395a2e18/outputs/agent-kit/product-facts.json">查看两段原文和换电证据</a></p>
+<h2>怎样让下一轮做得更好？</h2>
+<p><strong>执行闭环</strong>回答“做完了吗”。勾选任务表示已执行，复核者另填验收结果。上例中，发现冲突、保留证据并隔离争议字段，就完成了这次排查。确认正确重量仍是待办。</p>
+<p><strong>自迭代</strong>从这个案例开始。把“检查规格表”改为“逐项对照宣传段和规格表”。用旧页面试跑新规则，看它能否发现冲突，再用两处一致的页面检查是否误报。记录规则版本、测试结果和采用理由，下轮再验，必要时恢复旧规则。</p>
+<p><strong>效果闭环</strong>回答“对买家有用吗”。例如，把换电步骤补到商品页后，确认新版已上线并可检索，再用同一批问题复测。根据证据决定保留、调整或回退，把这次的判断写成下一轮要验证的问题。</p>
+<p>按眼前的问题选择<a href="02-checklist.html">通用检查项</a>，或直接查看<a href="04-am-checks.html">怒喵的具体任务和证据</a>。执行细节见<a href="https://github.com/khonsou/AMGEO/blob/44d56b8de59835c62f3b4b7c5b9767f1395a2e18/skills/am-seo-geo-loop/SKILL.md">闭环 Skill</a>和<a href="https://github.com/khonsou/AMGEO/blob/44d56b8de59835c62f3b4b7c5b9767f1395a2e18/docs/measurement.md">测量规范</a>。</p></main>
 <nav aria-label="四层方法论"><a href="01-method.html" aria-current="page">通用 SEO/GEO 方法论</a><a href="02-checklist.html">通用 SEO/GEO 检查清单</a><a href="03-brand-context.html">Angry Miao 品牌上下文</a><a href="04-am-checks.html">Angry Miao 专项检查清单</a></nav></div></body></html>
